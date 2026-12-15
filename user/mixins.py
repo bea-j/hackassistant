@@ -34,6 +34,6 @@ class LoginRequiredMixin(CustomAccessMixin):
 class IsOrganizerMixin(LoginRequiredMixin):
     def handle_permissions(self, request):
         response = super().handle_permissions(request)
-        if response is None and not request.user.is_organizer:
+        if response is None and not request.user.is_organizer():
             return self.handle_no_permission()
         return response
